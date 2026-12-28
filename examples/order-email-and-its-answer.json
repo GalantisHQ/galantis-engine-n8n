@@ -1,0 +1,232 @@
+{
+  "name": "Order email, and the answer back in the flow",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Before you publish\n1. Pick your Galantis Engine credential in the three nodes of Galantis Engine. The key needs full access.\n2. In **Send the order email**, change the sender, and put your own receiving host behind the @ of Reply To.\n3. Publish the workflow, and send an order to the Production URL of **An order comes in**: JSON with `email`, `number` and `first_name`.",
+        "width": 560,
+        "height": 200
+      },
+      "id": "0432089c-6b1b-5f1e-908d-6b3fb537be05",
+      "name": "Change this",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "order",
+        "options": {}
+      },
+      "id": "f2f66552-f865-5a03-b1d5-4594a706b56f",
+      "name": "An order comes in",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "email",
+        "operation": "send",
+        "to": "={{ $json.body.email }}",
+        "subject": "=Your order {{ $json.body.number }} is packed",
+        "category": "transactional",
+        "emailFormat": "text",
+        "text": "=Hi {{ $json.body.first_name }},\n\nYour order {{ $json.body.number }} leaves today. Do you want to change something? Answer this email.",
+        "options": {
+          "from": "Your Shop <orders@news.yourshop.com>",
+          "replyTo": "=order-{{ $json.body.number }}@k7m2q9x4.example.com",
+          "idempotencyKey": "=order-{{ $json.body.number }}-packed",
+          "labels": {
+            "label": [
+              {
+                "name": "order",
+                "value": "={{ $json.body.number }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "71485b36-8f78-53a4-8f12-87064524c11a",
+      "name": "Send the order email",
+      "type": "n8n-nodes-galantis.galantisEngine",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "events": [
+          "message.received"
+        ],
+        "options": {}
+      },
+      "id": "b57a9a2b-b2cc-593c-8d72-2d0989a7d4b5",
+      "name": "The buyer answers",
+      "type": "n8n-nodes-galantis.galantisEngineTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b6a05639-b896-51e7-b6e0-8d475e0fc0c4",
+              "name": "order",
+              "value": "={{ ($json.received?.to ?? '').match(/^order-(.+)@/)?.[1] ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f19a24ee-eae3-5ecd-8095-63a0c2d6b902",
+              "name": "words",
+              "value": "={{ $json.received?.text }}",
+              "type": "string"
+            },
+            {
+              "id": "b3addeb0-34bb-57fa-8c77-28d483328041",
+              "name": "received_id",
+              "value": "={{ $json.received?.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ab31e143-0395-52ea-8347-37630e4945a7",
+      "name": "Which order is it",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "128844f4-8de5-5ca5-8757-73550024ae77",
+              "leftValue": "={{ $json.received_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "5d0c2a7e-6f0b-5c55-9a55-0f3b6d1c7e21",
+              "leftValue": "={{ $json.order }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0e7bd0aa-f005-51e2-beac-f147515b324a",
+      "name": "Is it an email about an order",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "email",
+        "operation": "reply",
+        "receivedId": "={{ $json.received_id }}",
+        "emailFormat": "text",
+        "text": "=We have your answer about order {{ $json.order }}. A person reads it and writes back today.",
+        "options": {
+          "from": "Your Shop <orders@news.yourshop.com>"
+        }
+      },
+      "id": "2d0f2ef1-72fc-569a-9852-5feee50d45e7",
+      "name": "Answer the buyer",
+      "type": "n8n-nodes-galantis.galantisEngine",
+      "typeVersion": 1,
+      "position": [
+        780,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "An order comes in": {
+      "main": [
+        [
+          {
+            "node": "Send the order email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "The buyer answers": {
+      "main": [
+        [
+          {
+            "node": "Which order is it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which order is it": {
+      "main": [
+        [
+          {
+            "node": "Is it an email about an order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it an email about an order": {
+      "main": [
+        [
+          {
+            "node": "Answer the buyer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

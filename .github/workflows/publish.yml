@@ -1,0 +1,44 @@
+# Publishes the package to npm when a version tag, such as v1.0.1, is pushed. npm keeps with it from
+# which commit and by which workflow it was built. n8n asks for that before it checks a package.
+#
+# No token is kept here. npm knows this workflow as the trusted publisher of the package:
+#   GitHub Actions, owner GalantisHQ, repository n8n-nodes-galantis, workflow publish.yml, no environment.
+# npm takes a trusted publisher only for a package that exists, so 1.0.0 was put there by hand, and
+# its tag starts nothing here.
+#
+# A new version: node release/version.mjs 1.0.2, commit, tag v1.0.2, push both.
+name: Publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to npm
+    if: github.ref_name != 'v1.0.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: The tag is the version of the package
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm test
+      - name: Is this version at npm already?
+        id: npm
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/n8n-nodes-galantis/${GITHUB_REF_NAME#v}")
+          echo "npm answers $status for $GITHUB_REF_NAME"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      # On GitHub this lints, builds and publishes, with the provenance.
+      - if: steps.npm.outputs.status != '200'
+        run: npm run release

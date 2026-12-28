@@ -1,0 +1,3998 @@
+{
+ "from": "The API of Galantis Engine: the operations and events these nodes use",
+ "error": "Error",
+ "operations": {
+  "createWebhookEndpoint": {
+   "method": "POST",
+   "path": "/webhook-endpoints",
+   "scope": "webhooks:manage",
+   "headers": {
+    "Idempotency-Key": true
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": {
+    "$ref": "#/$defs/WebhookEndpointCreateRequest"
+   },
+   "responses": {
+    "201": {
+     "$ref": "#/$defs/IssuedWebhookEndpoint"
+    }
+   }
+  },
+  "deleteWebhookEndpoint": {
+   "method": "DELETE",
+   "path": "/webhook-endpoints/{id}",
+   "scope": "webhooks:manage",
+   "headers": {
+    "Idempotency-Key": true
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "204": null
+   }
+  },
+  "getCurrentCredential": {
+   "method": "GET",
+   "path": "/auth/credential",
+   "scope": null,
+   "headers": {},
+   "needs": [],
+   "query": {},
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/CurrentCredential"
+    }
+   }
+  },
+  "getWebhookEndpoint": {
+   "method": "GET",
+   "path": "/webhook-endpoints/{id}",
+   "scope": "webhooks:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/WebhookEndpoint"
+    }
+   }
+  },
+  "listMessages": {
+   "method": "GET",
+   "path": "/messages",
+   "scope": "messages:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "cursor": {
+     "type": "string",
+     "maxLength": 500
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "to": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "status": {
+     "$ref": "#/$defs/SentMessageStatus"
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "transactional",
+      "authentication"
+     ]
+    },
+    "credential_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "ai_app_grant_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "request_id": {
+     "type": "string",
+     "maxLength": 128
+    },
+    "batch_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "template_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "subject": {
+     "type": "string",
+     "minLength": 3,
+     "maxLength": 200
+    },
+    "tag": {
+     "type": "string",
+     "maxLength": 129
+    },
+    "since": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "until": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/SentMessageList"
+    }
+   }
+  },
+  "listReceivedMessages": {
+   "method": "GET",
+   "path": "/messages/received",
+   "scope": "conversations:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "cursor": {
+     "type": "string",
+     "maxLength": 500
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "email"
+     ]
+    },
+    "from": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "to": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "channel_account_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "in_reply_to": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "since": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "until": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/ReceivedMessageList"
+    }
+   }
+  },
+  "listSendingNumbers": {
+   "method": "GET",
+   "path": "/sending-numbers",
+   "scope": "connections:read",
+   "headers": {},
+   "needs": [],
+   "query": {},
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/SendingNumberList"
+    }
+   }
+  },
+  "listTemplates": {
+   "method": "GET",
+   "path": "/templates",
+   "scope": "templates:read",
+   "headers": {
+    "X-Galantis-Client-Capabilities": false
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "status": {
+     "$ref": "#/$defs/TemplateStatus"
+    },
+    "language": {
+     "type": "string",
+     "maxLength": 32,
+     "pattern": "^[a-z]{2,3}(_[A-Z]{2})?$"
+    },
+    "category": {
+     "$ref": "#/$defs/TemplateCategory"
+    },
+    "details_unfinished": {
+     "type": "boolean",
+     "enum": [
+      true
+     ]
+    },
+    "sort": {
+     "type": "string",
+     "enum": [
+      "name",
+      "newest"
+     ]
+    },
+    "languages": {
+     "type": "string",
+     "enum": [
+      "all",
+      "workspace"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/TemplateList"
+    }
+   }
+  },
+  "sendMessage": {
+   "method": "POST",
+   "path": "/messages",
+   "scope": "messages:send",
+   "headers": {
+    "Idempotency-Key": false
+   },
+   "needs": [],
+   "query": {},
+   "body": {
+    "$ref": "#/$defs/MessageSendRequest"
+   },
+   "responses": {
+    "201": {
+     "$ref": "#/$defs/MessageSendScheduled"
+    },
+    "202": {
+     "$ref": "#/$defs/MessageSendResult"
+    }
+   }
+  },
+  "showContact": {
+   "method": "GET",
+   "path": "/contacts/{id}",
+   "scope": "contacts:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/ContactDetail"
+    }
+   }
+  },
+  "showEvent": {
+   "method": "GET",
+   "path": "/events/{id}",
+   "scope": "events:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/Event"
+    }
+   }
+  },
+  "showMessageTimeline": {
+   "method": "GET",
+   "path": "/messages/{id}/timeline",
+   "scope": "messages:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/SentMessageTimeline"
+    }
+   }
+  },
+  "showReceivedMessage": {
+   "method": "GET",
+   "path": "/messages/received/{id}",
+   "scope": "conversations:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/ReceivedMessageDetail"
+    }
+   }
+  }
+ },
+ "events": {
+  "message.bounced.v1": {
+   "$ref": "#/$defs/WebhookPayloadMessageBouncedV1"
+  },
+  "message.delivered.v2": {
+   "$ref": "#/$defs/WebhookPayloadMessageDeliveredV2"
+  },
+  "message.failed.v2": {
+   "$ref": "#/$defs/WebhookPayloadMessageFailedV2"
+  },
+  "message.received.v2": {
+   "$ref": "#/$defs/WebhookPayloadMessageReceivedV2"
+  },
+  "message.received.v3": {
+   "$ref": "#/$defs/WebhookPayloadMessageReceivedV3"
+  }
+ },
+ "$defs": {
+  "ApiScope": {
+   "type": "string",
+   "enum": [
+    "contacts:read",
+    "contacts:write",
+    "contacts:erase",
+    "consent:read",
+    "consent:write",
+    "conversations:read",
+    "conversations:write",
+    "messages:read",
+    "messages:send",
+    "templates:read",
+    "templates:write",
+    "flows:read",
+    "flows:write",
+    "events:read",
+    "events:write",
+    "conversions:write",
+    "campaigns:read",
+    "campaigns:write",
+    "automations:read",
+    "automations:write",
+    "analytics:read",
+    "webhooks:read",
+    "webhooks:manage",
+    "developer:read",
+    "connections:read",
+    "billing:read",
+    "projects:read",
+    "projects:write",
+    "commerce:read",
+    "commerce:write",
+    "sender_identities:read",
+    "sender_identities:manage",
+    "sign_up_forms:read",
+    "sign_up_forms:manage"
+   ]
+  },
+  "AutomationStarterKey": {
+   "type": "string",
+   "enum": [
+    "abandoned_checkout",
+    "recommend_after_order",
+    "reorder_reminder"
+   ]
+  },
+  "Channel": {
+   "type": "string",
+   "enum": [
+    "whatsapp"
+   ]
+  },
+  "ChannelAccountLiveness": {
+   "type": "string",
+   "enum": [
+    "live",
+    "not_live"
+   ]
+  },
+  "ContactAcquiredFrom": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/ContactAcquisitionKind"
+    },
+    "ad": {
+     "$ref": "#/$defs/ContactAcquiredFromAd"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactAcquiredFromAd": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "headline"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "headline": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "ContactAcquisitionKind": {
+   "type": "string",
+   "enum": [
+    "ad",
+    "none"
+   ]
+  },
+  "ContactDetail": {
+   "type": "object",
+   "required": [
+    "id",
+    "environment",
+    "first_name",
+    "last_name",
+    "display_name",
+    "country",
+    "locale",
+    "timezone",
+    "source",
+    "identities",
+    "identity_refusals",
+    "fields",
+    "merged_into",
+    "archived_at",
+    "created_at",
+    "updated_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "first_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 100
+    },
+    "last_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 100
+    },
+    "country": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[A-Z]{2}$"
+    },
+    "locale": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 10
+    },
+    "timezone": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 64
+    },
+    "display_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/IdentitySource"
+    },
+    "acquired_from": {
+     "$ref": "#/$defs/ContactAcquiredFrom"
+    },
+    "identities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ContactIdentity"
+     }
+    },
+    "identity_refusals": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ContactIdentityRefusal"
+     }
+    },
+    "fields": {
+     "type": "object",
+     "additionalProperties": true,
+     "propertyNames": {
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+     }
+    },
+    "merged_into": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "archived_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactIdentity": {
+   "type": "object",
+   "required": [
+    "id",
+    "type",
+    "external_system",
+    "display_value",
+    "normalized_value",
+    "is_active",
+    "verified_at",
+    "first_seen_at",
+    "last_seen_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "type": {
+     "$ref": "#/$defs/ContactIdentityType"
+    },
+    "external_system": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "display_value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "normalized_value": {
+     "type": "string"
+    },
+    "display_number": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "is_active": {
+     "type": "boolean"
+    },
+    "verified_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "first_seen_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "last_seen_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactIdentityRefusal": {
+   "type": "object",
+   "required": [
+    "type",
+    "code",
+    "message",
+    "removed_at",
+    "refused_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "$ref": "#/$defs/ContactIdentityType"
+    },
+    "code": {
+     "$ref": "#/$defs/ContactIdentityRefusalCode"
+    },
+    "message": {
+     "type": "string"
+    },
+    "removed_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "refused_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactIdentityRefusalCode": {
+   "type": "string",
+   "enum": [
+    "removed_by_a_member"
+   ]
+  },
+  "ContactIdentityType": {
+   "type": "string",
+   "enum": [
+    "whatsapp_phone",
+    "whatsapp_wa_id",
+    "whatsapp_bsuid",
+    "whatsapp_username",
+    "email",
+    "instagram_scoped_id",
+    "shopify_customer_id",
+    "external_id",
+    "anonymous_id",
+    "store_customer_id",
+    "phone"
+   ]
+  },
+  "CurrentCredential": {
+   "type": "object",
+   "required": [
+    "scopes"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "scopes": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/ApiScope"
+     }
+    },
+    "writes_available": {
+     "type": "boolean"
+    },
+    "modules": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/EntitlementKey"
+     }
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "operations": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "EntitlementKey": {
+   "type": "string",
+   "enum": [
+    "ai.builder.enabled",
+    "ai.evaluator.enabled",
+    "ai.topic_semantics.enabled",
+    "inbox.enabled",
+    "campaigns.enabled",
+    "automations.enabled",
+    "judgeme",
+    "whatsapp.channel_accounts.max",
+    "back_in_stock",
+    "automations.flows.max",
+    "developer_platform.enabled",
+    "contacts.max",
+    "email.enabled"
+   ]
+  },
+  "Error": {
+   "type": "object",
+   "required": [
+    "error"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "error": {
+     "$ref": "#/$defs/ErrorBody"
+    }
+   }
+  },
+  "ErrorBody": {
+   "type": "object",
+   "required": [
+    "code",
+    "message",
+    "retryable",
+    "documentation_key",
+    "fix",
+    "docs_url",
+    "plan_url",
+    "details"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/ErrorCode"
+    },
+    "message": {
+     "type": "string"
+    },
+    "retryable": {
+     "type": "boolean"
+    },
+    "documentation_key": {
+     "type": "string"
+    },
+    "fix": {
+     "type": "string"
+    },
+    "docs_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "plan_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uri"
+    },
+    "details": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ErrorDetail"
+     }
+    }
+   }
+  },
+  "ErrorCode": {
+   "type": "string",
+   "enum": [
+    "malformed_request",
+    "validation_failed",
+    "unauthenticated",
+    "forbidden",
+    "not_found",
+    "method_not_allowed",
+    "conflict",
+    "payload_too_large",
+    "too_many_requests",
+    "service_unavailable",
+    "operation_reserved",
+    "internal_error"
+   ]
+  },
+  "ErrorDetail": {
+   "type": "object",
+   "required": [
+    "pointer",
+    "rule",
+    "message"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "pointer": {
+     "type": "string",
+     "format": "json-pointer"
+    },
+    "rule": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "placeholder": {
+     "type": "string"
+    },
+    "approved": {
+     "type": "boolean"
+    },
+    "approval_state": {
+     "type": "string",
+     "enum": [
+      "pending",
+      "rejected",
+      "missing",
+      "words_changed",
+      "words_not_recorded",
+      "unknown"
+     ]
+    },
+    "limit": {
+     "type": "integer"
+    },
+    "current": {
+     "type": "integer"
+    },
+    "event_fields": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "cause": {
+     "type": "string"
+    },
+    "withheld": {
+     "type": "boolean"
+    },
+    "limit_days": {
+     "type": "integer"
+    },
+    "wait_hours": {
+     "type": "integer"
+    },
+    "held_because": {
+     "type": "string",
+     "enum": [
+      "program_utility_floor_pending"
+     ]
+    },
+    "duplicate_of": {
+     "type": "string"
+    },
+    "tries_left": {
+     "type": "integer"
+    },
+    "new_link_mailed": {
+     "type": "boolean"
+    },
+    "account": {
+     "type": "string"
+    },
+    "address": {
+     "type": "string"
+    },
+    "fix": {
+     "type": "string"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "Event": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "version",
+    "occurred_at",
+    "contact_id",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": "string",
+     "enum": [
+      "message.received",
+      "message.sent",
+      "message.delivered",
+      "message.read",
+      "message.played",
+      "message.failed",
+      "consent.preference_changed",
+      "channel_account.health_changed",
+      "commerce.customer.upserted",
+      "commerce.order.created",
+      "commerce.order.cancelled",
+      "commerce.order.fulfilled",
+      "commerce.order.refunded",
+      "commerce.order.returned",
+      "commerce.checkout.abandoned",
+      "commerce.shop.uninstalled",
+      "commerce.shop.installed",
+      "commerce.shop.redacted",
+      "commerce.shop.disconnected",
+      "commerce.order.paid",
+      "commerce.order.updated",
+      "commerce.shop.updated",
+      "commerce.customer.email_consent_changed",
+      "commerce.inventory.changed",
+      "commerce.inventory.restocked",
+      "commerce.variant.price_dropped",
+      "commerce.review.created",
+      "commerce.review.updated",
+      "template.status_changed",
+      "template.category_changed",
+      "billing.subscription.changed",
+      "billing.payment.failed",
+      "billing.charge.confirmed",
+      "identity.organization.registered",
+      "message.media.lost",
+      "flow.completed",
+      "flow.endpoint_health_observed",
+      "commerce.order_intent.received",
+      "contact.signed_up",
+      "contact.list.joined",
+      "contact.list.left",
+      "segment.entered",
+      "segment.exited",
+      "contact.date_reached",
+      "approval_request.created",
+      "approval_request.done",
+      "approval_request.declined",
+      "approval_request.expired",
+      "approval_request.closed",
+      "approval_request.failed",
+      "commerce.product.viewed",
+      "commerce.product.added_to_cart",
+      "consent.granted",
+      "message.refused",
+      "message.canceled",
+      "message.bounced",
+      "message.complained",
+      "message.delivery_delayed",
+      "suppression.added",
+      "suppression.removed",
+      "domain.verified",
+      "message.clicked"
+     ]
+    },
+    "version": {
+     "type": "integer"
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "contact_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "data": {
+     "type": "object"
+    }
+   }
+  },
+  "EventDataMessageBouncedV1": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "channel",
+    "bounce",
+    "bounced_at"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string"
+    },
+    "bounce": {
+     "type": "string"
+    },
+    "bounced_at": {
+     "type": "string"
+    },
+    "tags": {
+     "type": "array"
+    },
+    "sent_with": {
+     "type": "string"
+    },
+    "recipient_role": {
+     "type": "string"
+    }
+   }
+  },
+  "EventDataMessageDeliveredV2": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "channel",
+    "delivered_at"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string"
+    },
+    "delivered_at": {
+     "type": "string"
+    },
+    "tags": {
+     "type": "array"
+    },
+    "sent_with": {
+     "type": "string"
+    },
+    "recipient_role": {
+     "type": "string"
+    }
+   }
+  },
+  "EventDataMessageFailedV2": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "failure",
+    "failed_at",
+    "attempts"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "failure": {
+     "type": "object"
+    },
+    "failed_at": {
+     "type": "string"
+    },
+    "attempts": {
+     "type": "integer"
+    }
+   }
+  },
+  "EventDataMessageReceivedV2": {
+   "type": "object",
+   "required": [
+    "raw_type",
+    "type",
+    "content",
+    "message_timestamp"
+   ],
+   "properties": {
+    "provider_message_id": {
+     "type": "string"
+    },
+    "raw_type": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "content": {
+     "type": "object",
+     "properties": {
+      "answered_message_id": {
+       "type": "string"
+      },
+      "replies_to": {
+       "type": "string"
+      },
+      "reacted_message_id": {
+       "type": "string"
+      },
+      "wa_id": {
+       "type": "string"
+      }
+     }
+    },
+    "message_timestamp": {
+     "type": "integer"
+    },
+    "display": {
+     "type": "object"
+    },
+    "references": {
+     "type": "object"
+    },
+    "errors": {
+     "type": "array"
+    }
+   }
+  },
+  "EventDataMessageReceivedV3": {
+   "type": "object",
+   "required": [
+    "channel",
+    "received_mail_id",
+    "route_id"
+   ],
+   "properties": {
+    "channel": {
+     "type": "string"
+    },
+    "received_mail_id": {
+     "type": "string"
+    },
+    "route_id": {
+     "type": "string"
+    },
+    "answers_message_id": {
+     "type": "string"
+    }
+   }
+  },
+  "IdentitySource": {
+   "type": "string",
+   "enum": [
+    "inbound_webhook",
+    "import",
+    "api",
+    "signup",
+    "flow",
+    "provider_identity_update",
+    "request_contact_info",
+    "package_sync",
+    "storefront"
+   ]
+  },
+  "IssuedWebhookEndpoint": {
+   "type": "object",
+   "required": [
+    "secret",
+    "endpoint"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "secret": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "endpoint": {
+     "$ref": "#/$defs/WebhookEndpoint"
+    }
+   }
+  },
+  "MagicRecipient": {
+   "type": "string",
+   "enum": [
+    "wa:delivered",
+    "wa:read",
+    "wa:failed",
+    "wa:template-rejected",
+    "wa:24h-window-closed",
+    "wa:opted-out",
+    "wa:quiet-hours",
+    "delivered@test.galantisemail.com",
+    "bounced@test.galantisemail.com",
+    "complained@test.galantisemail.com",
+    "suppressed@test.galantisemail.com",
+    "reply@test.galantisemail.com"
+   ]
+  },
+  "MessageChannel": {
+   "type": "string",
+   "enum": [
+    "whatsapp",
+    "email"
+   ]
+  },
+  "MessageSendApproval": {
+   "type": "object",
+   "required": [
+    "id",
+    "expires_at",
+    "scheduled_at",
+    "review_url",
+    "message"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "expires_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "scheduled_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "review_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "MessageSendCategory": {
+   "type": "string",
+   "enum": [
+    "marketing",
+    "transactional",
+    "authentication"
+   ]
+  },
+  "MessageSendChannelChoice": {
+   "type": "object",
+   "required": [
+    "picked",
+    "reason",
+    "skipped"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "picked": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageChannel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reason": {
+     "$ref": "#/$defs/MessageSendChannelReason"
+    },
+    "skipped": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "channel",
+       "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "channel": {
+        "$ref": "#/$defs/MessageChannel"
+       },
+       "reason": {
+        "$ref": "#/$defs/MessageSendRefusalReason"
+       }
+      }
+     }
+    }
+   }
+  },
+  "MessageSendChannelReason": {
+   "type": "string",
+   "enum": [
+    "named",
+    "first_lawful",
+    "no_lawful_channel",
+    "not_decided"
+   ]
+  },
+  "MessageSendDecision": {
+   "type": "object",
+   "required": [
+    "admitted",
+    "gate",
+    "reason",
+    "fix",
+    "docs_url",
+    "plan_url"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "admitted": {
+     "type": "boolean"
+    },
+    "gate": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SendGate"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reason": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageSendRefusalReason"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "fix": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "docs_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uri"
+    },
+    "plan_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uri"
+    },
+    "country": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[A-Z]{2}$"
+    }
+   }
+  },
+  "MessageSendFallback": {
+   "type": "object",
+   "required": [
+    "channel",
+    "to"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "to": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "channel_account_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 92160
+    },
+    "subject": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 255
+    },
+    "html": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 92160
+    },
+    "from": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reply_to": {
+     "type": "string",
+     "minLength": 1
+    },
+    "media": {
+     "$ref": "#/$defs/MessageSendMedia"
+    },
+    "template": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 512
+      },
+      "language": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 32
+      }
+     }
+    },
+    "content_item_version": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "variables": {
+     "type": "object",
+     "maxProperties": 64,
+     "propertyNames": {
+      "type": "string",
+      "pattern": "^send\\.[a-z0-9_]{1,64}$"
+     },
+     "additionalProperties": {
+      "type": [
+       "string",
+       "array"
+      ],
+      "maxLength": 1024,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string",
+        "maxLength": 1024
+       }
+      }
+     }
+    }
+   }
+  },
+  "MessageSendIdempotency": {
+   "type": "object",
+   "required": [
+    "applied",
+    "honoured_until",
+    "fix"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "applied": {
+     "type": "boolean"
+    },
+    "honoured_until": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "fix": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "MessageSendMagicRecipient": {
+   "type": "object",
+   "required": [
+    "recipient",
+    "outcome",
+    "environment"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "recipient": {
+     "$ref": "#/$defs/MagicRecipient"
+    },
+    "outcome": {
+     "type": "string"
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "sandbox"
+     ]
+    }
+   }
+  },
+  "MessageSendMedia": {
+   "type": "object",
+   "required": [
+    "media_asset_id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "media_asset_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "caption": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 1024
+    },
+    "file_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 255
+    }
+   }
+  },
+  "MessageSendRefusalReason": {
+   "type": "string",
+   "enum": [
+    "automated_reply_bound_reached",
+    "availability_unknown",
+    "capability_unavailable",
+    "capability_unknown",
+    "cart_reply_ceiling_reached",
+    "catalog_absent",
+    "catalog_currency_mismatch",
+    "catalog_currency_unknown",
+    "catalog_degraded",
+    "catalog_item_currency_mismatch",
+    "catalog_item_currency_unknown",
+    "catalog_unknown",
+    "category_mismatch",
+    "channel_account_disconnected",
+    "channel_account_suspended",
+    "checkout_link_unavailable",
+    "commerce_cards_too_few",
+    "commerce_cart_ordering_on",
+    "commerce_part_incomplete",
+    "commerce_products_over_max",
+    "commerce_rule_empty",
+    "commerce_rule_unmatched",
+    "commerce_rule_unresolved",
+    "commerce_sections_empty",
+    "compliance_topic_reserved",
+    "connection_not_connected",
+    "consent_expired",
+    "consent_missing",
+    "consent_not_confirmed",
+    "consent_revoked",
+    "contact_archived",
+    "content_version_replaced",
+    "email_consent_for_another_address",
+    "email_kind_without_opt_in",
+    "engine_overage_cap_reached",
+    "engine_payment_held",
+    "engine_plan_limit_reached",
+    "engine_plan_terms_unstated",
+    "entitlement_expired",
+    "entitlement_limit_reached",
+    "entitlement_missing",
+    "entitlement_revoked",
+    "environment_mismatch",
+    "execution_not_owned",
+    "flow_archived",
+    "flow_endpoint_unsupported",
+    "flow_version_changed_outside",
+    "flow_version_not_published",
+    "flow_version_unknown",
+    "format_not_yet_sendable",
+    "frequency_cap_reached",
+    "jurisdiction_entry_missing",
+    "marketing_on_transactional_stream",
+    "media_unavailable",
+    "not_transactional",
+    "offer_send_unavailable",
+    "onboarding_sender_daily_limit",
+    "onboarding_sender_own_address_only",
+    "onboarding_sender_paused",
+    "product_ambiguous",
+    "product_excluded",
+    "product_unavailable",
+    "recipient_not_accepted",
+    "recipient_suppressed",
+    "send_origin_unknown",
+    "sender_identity_missing",
+    "sending_domain_unverified",
+    "service_reply_already_answered",
+    "service_reply_not_service_content",
+    "signup_ended",
+    "store_not_connected",
+    "template_authentication_unsendable",
+    "template_card_media_missing",
+    "template_detail_missing_from_start",
+    "template_flow_button_unread",
+    "template_header_media_missing",
+    "template_header_uncaptured",
+    "template_held_from_marketing",
+    "template_not_approved",
+    "template_offer_code_invalid",
+    "template_offer_expired",
+    "template_parameters_missing",
+    "template_send_requirement_unmet",
+    "template_title_too_long",
+    "template_title_unfilled",
+    "template_unknown",
+    "whatsapp_window_closed",
+    "workspace_sends_no_transactional_mail",
+    "approval_required"
+   ]
+  },
+  "MessageSendRequest": {
+   "type": "object",
+   "required": [
+    "to"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "to": {
+     "type": [
+      "string",
+      "array"
+     ],
+     "minLength": 1,
+     "maxLength": 320,
+     "minItems": 1,
+     "maxItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+     }
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "channel_account_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "category": {
+     "$ref": "#/$defs/MessageSendCategory"
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 92160
+    },
+    "subject": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 255
+    },
+    "html": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 92160
+    },
+    "from": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reply_to": {
+     "type": "string",
+     "minLength": 1
+    },
+    "headers": {
+     "type": "object",
+     "maxProperties": 10,
+     "propertyNames": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,76}$"
+     },
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     }
+    },
+    "tags": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+       },
+       "value": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+       }
+      }
+     }
+    },
+    "attachments": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "object",
+      "required": [
+       "filename",
+       "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "filename": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+       },
+       "content": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 13333336
+       },
+       "content_type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "content_id": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 128
+       }
+      }
+     }
+    },
+    "cc": {
+     "type": [
+      "string",
+      "array",
+      "null"
+     ],
+     "maxLength": 320,
+     "items": {
+      "type": "string",
+      "maxLength": 320
+     },
+     "maxItems": 10
+    },
+    "bcc": {
+     "type": [
+      "string",
+      "array",
+      "null"
+     ],
+     "maxLength": 320,
+     "items": {
+      "type": "string",
+      "maxLength": 320
+     },
+     "maxItems": 10
+    },
+    "media": {
+     "$ref": "#/$defs/MessageSendMedia"
+    },
+    "template": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 512
+      },
+      "language": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 32
+      }
+     }
+    },
+    "content_item_version": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "variables": {
+     "type": "object",
+     "maxProperties": 64,
+     "propertyNames": {
+      "type": "string",
+      "pattern": "^send\\.[a-z0-9_]{1,64}$"
+     },
+     "additionalProperties": {
+      "type": [
+       "string",
+       "array"
+      ],
+      "maxLength": 1024,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string",
+        "maxLength": 1024
+       }
+      }
+     }
+    },
+    "fallback": {
+     "$ref": "#/$defs/MessageSendFallback"
+    },
+    "scheduled_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "consent_basis": {
+     "type": "object",
+     "required": [
+      "consent_record_id"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "consent_record_id": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    }
+   }
+  },
+  "MessageSendResult": {
+   "type": "object",
+   "required": [
+    "id",
+    "status",
+    "channel",
+    "channel_account_id",
+    "channel_choice",
+    "decision",
+    "content_item_version",
+    "idempotency",
+    "magic_recipient"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "status": {
+     "$ref": "#/$defs/MessageSendStatus"
+    },
+    "channel": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageChannel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "channel_account_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "channel_choice": {
+     "$ref": "#/$defs/MessageSendChannelChoice"
+    },
+    "decision": {
+     "$ref": "#/$defs/MessageSendDecision"
+    },
+    "approval": {
+     "$ref": "#/$defs/MessageSendApproval"
+    },
+    "content_item_version": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "subject_from_text": {
+     "type": "boolean",
+     "enum": [
+      true
+     ]
+    },
+    "idempotency": {
+     "$ref": "#/$defs/MessageSendIdempotency"
+    },
+    "refused_recipient": {
+     "type": "string",
+     "pattern": "^/(to|cc/[0-9]+|bcc/[0-9]+)$"
+    },
+    "magic_recipient": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageSendMagicRecipient"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "MessageSendScheduled": {
+   "type": "object",
+   "required": [
+    "id",
+    "status",
+    "scheduled_at",
+    "content_item_version",
+    "idempotency",
+    "magic_recipient"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "scheduled"
+     ]
+    },
+    "scheduled_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "content_item_version": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "subject_from_text": {
+     "type": "boolean",
+     "enum": [
+      true
+     ]
+    },
+    "idempotency": {
+     "$ref": "#/$defs/MessageSendIdempotency"
+    },
+    "magic_recipient": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageSendMagicRecipient"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "MessageSendStatus": {
+   "type": "string",
+   "enum": [
+    "queued",
+    "refused",
+    "waiting_for_approval"
+   ]
+  },
+  "MessageType": {
+   "type": "string",
+   "enum": [
+    "text",
+    "template",
+    "media",
+    "system",
+    "unsupported",
+    "unmodelled",
+    "interactive_reply",
+    "interactive",
+    "order",
+    "reaction",
+    "location",
+    "contact_card",
+    "email",
+    "unknown"
+   ]
+  },
+  "OrderingInChannel": {
+   "type": "string",
+   "enum": [
+    "on",
+    "off",
+    "unknown"
+   ]
+  },
+  "ReceivedMessage": {
+   "type": "object",
+   "required": [
+    "id",
+    "channel",
+    "from",
+    "to",
+    "type",
+    "preview",
+    "opt_out",
+    "state",
+    "reply_window",
+    "in_reply_to",
+    "received_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "from": {
+     "type": "object",
+     "required": [
+      "address",
+      "name"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "to": {
+     "type": "object",
+     "required": [
+      "address",
+      "channel_account_id"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "channel_account_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "uuid"
+      }
+     }
+    },
+    "type": {
+     "$ref": "#/$defs/MessageType"
+    },
+    "preview": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    },
+    "opt_out": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "state": {
+     "type": "string",
+     "enum": [
+      "accepted",
+      "receiving_budget_reached",
+      "too_large",
+      "virus_marked",
+      "virus_not_checked",
+      "unreadable",
+      "content_missing",
+      "not_stored",
+      "of_a_sign_up"
+     ]
+    },
+    "reply_window": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "open",
+      "open_until"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "open": {
+       "type": "boolean"
+      },
+      "open_until": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time"
+      }
+     }
+    },
+    "in_reply_to": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "received_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ReceivedMessageDetail": {
+   "type": "object",
+   "required": [
+    "id",
+    "channel",
+    "from",
+    "to",
+    "type",
+    "preview",
+    "opt_out",
+    "state",
+    "reply_window",
+    "in_reply_to",
+    "received_at",
+    "content",
+    "provider_message_id",
+    "event_id",
+    "answers",
+    "webhook_deliveries",
+    "authentication",
+    "headers",
+    "attachments"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "from": {
+     "type": "object",
+     "required": [
+      "address",
+      "name"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "to": {
+     "type": "object",
+     "required": [
+      "address",
+      "channel_account_id"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "channel_account_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "uuid"
+      }
+     }
+    },
+    "type": {
+     "$ref": "#/$defs/MessageType"
+    },
+    "preview": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    },
+    "opt_out": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "state": {
+     "type": "string",
+     "enum": [
+      "accepted",
+      "receiving_budget_reached",
+      "too_large",
+      "virus_marked",
+      "virus_not_checked",
+      "unreadable",
+      "content_missing",
+      "not_stored",
+      "of_a_sign_up"
+     ]
+    },
+    "reply_window": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "open",
+      "open_until"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "open": {
+       "type": "boolean"
+      },
+      "open_until": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time"
+      }
+     }
+    },
+    "in_reply_to": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "received_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "content": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": true
+    },
+    "provider_message_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "event_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "answers": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "id",
+      "template",
+      "sent_at",
+      "read_at"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "template": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "required": [
+        "name"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "type": "string"
+        }
+       }
+      },
+      "sent_at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time"
+      },
+      "read_at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time"
+      }
+     }
+    },
+    "webhook_deliveries": {
+     "type": "array",
+     "maxItems": 5,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "endpoint_id",
+       "state",
+       "response_status",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "format": "uuid"
+       },
+       "endpoint_id": {
+        "type": "string",
+        "format": "uuid"
+       },
+       "state": {
+        "type": "string",
+        "enum": [
+         "pending",
+         "delivering",
+         "succeeded",
+         "dead_lettered",
+         "cancelled"
+        ]
+       },
+       "response_status": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "at": {
+        "type": "string",
+        "format": "date-time"
+       }
+      }
+     }
+    },
+    "authentication": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "dkim",
+      "spf",
+      "dmarc",
+      "spam",
+      "virus"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "dkim": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      },
+      "spf": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      },
+      "dmarc": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      },
+      "spam": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      },
+      "virus": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      }
+     }
+    },
+    "headers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "attachments": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "type",
+       "size",
+       "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "format": "uuid"
+       },
+       "name": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "size": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "state": {
+        "type": "string",
+        "enum": [
+         "ready",
+         "on_its_way",
+         "not_available"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "ReceivedMessageList": {
+   "type": "object",
+   "required": [
+    "data",
+    "meta"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ReceivedMessage"
+     }
+    },
+    "meta": {
+     "type": "object",
+     "required": [
+      "next_cursor"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "next_cursor": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "SendGate": {
+   "type": "string",
+   "enum": [
+    "execution",
+    "connection",
+    "addressability",
+    "window",
+    "template",
+    "catalog",
+    "flow",
+    "media",
+    "capability",
+    "consent",
+    "suppression",
+    "policy",
+    "entitlement",
+    "idempotency"
+   ]
+  },
+  "SendingNumber": {
+   "type": "object",
+   "required": [
+    "id",
+    "channel",
+    "address",
+    "display_name",
+    "state",
+    "default"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "channel": {
+     "$ref": "#/$defs/Channel"
+    },
+    "address": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "display_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "state": {
+     "$ref": "#/$defs/ChannelAccountLiveness"
+    },
+    "default": {
+     "type": "boolean"
+    }
+   }
+  },
+  "SendingNumberList": {
+   "type": "object",
+   "required": [
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SendingNumber"
+     }
+    }
+   }
+  },
+  "SentMessage": {
+   "type": "object",
+   "required": [
+    "id",
+    "channel",
+    "to",
+    "contact_id",
+    "status",
+    "category",
+    "template",
+    "subject",
+    "reason",
+    "sender",
+    "credential_id",
+    "request_id",
+    "correlation_id",
+    "channel_account_id",
+    "created_at",
+    "scheduled_at",
+    "batch",
+    "tags",
+    "sent_with",
+    "recipient_role",
+    "copies"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "to": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "contact_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "status": {
+     "$ref": "#/$defs/SentMessageStatus"
+    },
+    "category": {
+     "$ref": "#/$defs/MessageSendCategory"
+    },
+    "template": {
+     "oneOf": [
+      {
+       "type": "object",
+       "required": [
+        "name",
+        "language"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "language": {
+         "type": "string"
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "subject": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reason": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SentMessageReason"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sender": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SentMessageSender"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "credential_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "request_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "correlation_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "channel_account_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "scheduled_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "batch": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SentMessageBatch"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SentMessageTag"
+     }
+    },
+    "sent_with": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "recipient_role": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "to",
+      "cc",
+      "bcc",
+      null
+     ]
+    },
+    "copies": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "$ref": "#/$defs/SentMessageCopy"
+     }
+    }
+   }
+  },
+  "SentMessageBatch": {
+   "type": "object",
+   "required": [
+    "id",
+    "index"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "index": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "SentMessageCopy": {
+   "type": "object",
+   "required": [
+    "id",
+    "role",
+    "position"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "role": {
+     "type": "string",
+     "enum": [
+      "cc",
+      "bcc"
+     ]
+    },
+    "position": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "SentMessageEvent": {
+   "type": "object",
+   "required": [
+    "event",
+    "at",
+    "gate",
+    "reason"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "event": {
+     "$ref": "#/$defs/SentMessageStep"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "gate": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SendGate"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reason": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SentMessageReason"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "SentMessageList": {
+   "type": "object",
+   "required": [
+    "data",
+    "meta"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SentMessage"
+     }
+    },
+    "meta": {
+     "type": "object",
+     "required": [
+      "next_cursor"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "next_cursor": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "SentMessageReason": {
+   "type": "object",
+   "required": [
+    "code",
+    "message"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/SentMessageReasonCode"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "SentMessageReasonCode": {
+   "type": "string",
+   "enum": [
+    "access_ended",
+    "address_refused",
+    "approval_declined",
+    "approval_expired",
+    "automated_reply_bound_reached",
+    "availability_unknown",
+    "capability_unavailable",
+    "capability_unknown",
+    "caption_length",
+    "cart_reply_ceiling_reached",
+    "catalog_absent",
+    "catalog_currency_mismatch",
+    "catalog_currency_unknown",
+    "catalog_degraded",
+    "catalog_item_currency_mismatch",
+    "catalog_item_currency_unknown",
+    "catalog_not_visible_or_unlinked",
+    "catalog_product_unavailable",
+    "catalog_unknown",
+    "category_mismatch",
+    "category_required",
+    "channel_account_disconnected",
+    "channel_account_not_live",
+    "channel_account_suspended",
+    "channel_not_live",
+    "checkout_link_unavailable",
+    "commerce_cards_too_few",
+    "commerce_cart_ordering_on",
+    "commerce_part_incomplete",
+    "commerce_products_over_max",
+    "commerce_rule_empty",
+    "commerce_rule_unmatched",
+    "commerce_rule_unresolved",
+    "commerce_sections_empty",
+    "compliance_topic_reserved",
+    "connection_not_connected",
+    "consent_expired",
+    "consent_missing",
+    "consent_not_confirmed",
+    "consent_proof_required",
+    "consent_revoked",
+    "contact_archived",
+    "contact_limit_reached",
+    "contact_time_zone_unknown",
+    "contact_unreachable",
+    "content_choice",
+    "content_version_language_unavailable",
+    "content_version_not_on_channel",
+    "content_version_replaced",
+    "content_version_unknown",
+    "content_version_unpublished",
+    "content_version_withdrawn",
+    "delivery_failed",
+    "display_name_not_approved",
+    "email_consent_for_another_address",
+    "email_kind_without_opt_in",
+    "email_marketing_unavailable",
+    "engagement_hold",
+    "engine_overage_cap_reached",
+    "engine_payment_held",
+    "engine_plan_limit_reached",
+    "engine_plan_terms_unstated",
+    "entitlement_expired",
+    "entitlement_limit_reached",
+    "entitlement_missing",
+    "entitlement_revoked",
+    "environment_mismatch",
+    "execution_not_owned",
+    "expired",
+    "file_name_characters",
+    "file_name_length",
+    "file_unavailable",
+    "flow_archived",
+    "flow_endpoint_unsupported",
+    "flow_version_changed_outside",
+    "flow_version_not_published",
+    "flow_version_unknown",
+    "format_not_yet_sendable",
+    "frequency_cap_reached",
+    "from_on_the_marketing_host",
+    "from_on_the_transactional_host",
+    "grant_sandbox_only",
+    "jurisdiction_entry_missing",
+    "link_refused",
+    "live_locked_unverified",
+    "marketing_on_transactional_stream",
+    "media_asset_deleted",
+    "media_kind_unsendable",
+    "media_rejected",
+    "media_unavailable",
+    "media_unknown",
+    "not_sent",
+    "not_transactional",
+    "offer_send_unavailable",
+    "onboarding_sender_daily_limit",
+    "onboarding_sender_own_address_only",
+    "onboarding_sender_paused",
+    "payment_method_problem",
+    "product_ambiguous",
+    "product_excluded",
+    "product_unavailable",
+    "rate_limited",
+    "recipient_not_accepted",
+    "recipient_suppressed",
+    "request_refused",
+    "returned_for_now",
+    "sandbox_not_provisioned",
+    "schedule_missed",
+    "send_origin_unknown",
+    "sender_changed",
+    "sender_held",
+    "sender_identity_missing",
+    "sender_not_confirmed",
+    "sender_stopped",
+    "sending_domain_unverified",
+    "service_reply_already_answered",
+    "service_reply_not_service_content",
+    "service_window_closed",
+    "signup_ended",
+    "stop_unread",
+    "stopped_before_sending",
+    "stopped_marketing",
+    "storable_text",
+    "store_not_connected",
+    "template_authentication_unsendable",
+    "template_button_unfillable",
+    "template_card_header_uncaptured",
+    "template_card_media_missing",
+    "template_changed",
+    "template_detail_missing_from_start",
+    "template_details_unfinished",
+    "template_flow_button_unread",
+    "template_header_media_missing",
+    "template_header_media_unavailable",
+    "template_header_uncaptured",
+    "template_held_from_marketing",
+    "template_name_and_language",
+    "template_not_approved",
+    "template_not_published",
+    "template_offer_code_invalid",
+    "template_offer_expired",
+    "template_parameter_key",
+    "template_parameters_mismatch",
+    "template_parameters_missing",
+    "template_send_requirement_unmet",
+    "template_title_too_long",
+    "template_title_unfilled",
+    "template_unavailable",
+    "template_unknown",
+    "template_value_is_reference",
+    "text_direction_override",
+    "text_length",
+    "too_many_products",
+    "variable_fallback_required",
+    "variable_key_unknown",
+    "variable_not_in_template",
+    "variable_not_text",
+    "variable_outside_send",
+    "variable_position_conflict",
+    "variable_reference_shape",
+    "variable_too_long",
+    "variable_unavailable",
+    "variable_unfilled",
+    "variable_value_too_long",
+    "variables_too_many",
+    "variables_without_template",
+    "verification_code_in_parameters",
+    "waiting_for_turn",
+    "waiting_for_unread_stop",
+    "whatsapp_window_closed",
+    "workspace_sends_no_transactional_mail",
+    "workspace_suspended"
+   ]
+  },
+  "SentMessageSender": {
+   "type": "object",
+   "required": [
+    "kind",
+    "id",
+    "name"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/SentMessageSenderKind"
+    },
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "SentMessageSenderKind": {
+   "type": "string",
+   "enum": [
+    "api_key",
+    "ai_app",
+    "console"
+   ]
+  },
+  "SentMessageStatus": {
+   "type": "string",
+   "enum": [
+    "scheduled",
+    "waiting_for_approval",
+    "queued",
+    "sent",
+    "delivered",
+    "read",
+    "failed",
+    "canceled",
+    "refused",
+    "uncertain"
+   ]
+  },
+  "SentMessageStep": {
+   "type": "string",
+   "enum": [
+    "accepted",
+    "scheduled",
+    "waiting_for_approval",
+    "decided",
+    "queued",
+    "refused",
+    "uncertain",
+    "sent",
+    "delayed",
+    "delivered",
+    "read",
+    "clicked",
+    "bounced",
+    "complained",
+    "failed",
+    "canceled"
+   ]
+  },
+  "SentMessageTag": {
+   "type": "object",
+   "required": [
+    "name",
+    "value"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   }
+  },
+  "SentMessageTimeline": {
+   "type": "object",
+   "required": [
+    "message",
+    "timeline"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "message": {
+     "$ref": "#/$defs/SentMessage"
+    },
+    "timeline": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SentMessageEvent"
+     }
+    }
+   }
+  },
+  "TemplateCategory": {
+   "type": "string",
+   "enum": [
+    "marketing",
+    "utility",
+    "authentication"
+   ]
+  },
+  "TemplateFormat": {
+   "type": "string",
+   "enum": [
+    "standard",
+    "carousel",
+    "whole_catalog",
+    "single_product",
+    "multi_product",
+    "copy_code",
+    "location",
+    "limited_time_offer",
+    "verification_code",
+    "product_carousel"
+   ]
+  },
+  "TemplateLinkTracking": {
+   "type": "string",
+   "enum": [
+    "tracked",
+    "static_button",
+    "body_link_only",
+    "no_link"
+   ]
+  },
+  "TemplateList": {
+   "type": "object",
+   "required": [
+    "data",
+    "last_synced_at",
+    "details_unfinished_count"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TemplateSummary"
+     }
+    },
+    "product_carousel_offered": {
+     "type": "boolean"
+    },
+    "cart_reply_live": {
+     "type": "boolean"
+    },
+    "details_unfinished_count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "other_languages_count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "last_synced_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    }
+   }
+  },
+  "TemplatePendingEditState": {
+   "type": "string",
+   "enum": [
+    "not_sent",
+    "checking",
+    "not_shown",
+    "unconfirmed",
+    "refused",
+    "in_review",
+    "rejected"
+   ]
+  },
+  "TemplateSendLimits": {
+   "type": "object",
+   "required": [
+    "products"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "products": {
+     "type": "object",
+     "required": [
+      "min",
+      "max"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "min": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "max": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    }
+   }
+  },
+  "TemplateStarterOwner": {
+   "type": "object",
+   "required": [
+    "starter_key"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "automation_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "starter_key": {
+     "$ref": "#/$defs/AutomationStarterKey"
+    }
+   }
+  },
+  "TemplateStatus": {
+   "type": "string",
+   "enum": [
+    "draft",
+    "pending",
+    "approved",
+    "rejected",
+    "paused",
+    "disabled",
+    "deleted",
+    "unknown"
+   ]
+  },
+  "TemplateSummary": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "language",
+    "category",
+    "status",
+    "format",
+    "rejected_reason",
+    "last_synced_at",
+    "send_requires"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": "string"
+    },
+    "display_name": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string"
+    },
+    "category": {
+     "$ref": "#/$defs/TemplateCategory"
+    },
+    "status": {
+     "$ref": "#/$defs/TemplateStatus"
+    },
+    "format": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateFormat"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "rejected_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rejection_code": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "incorrect_category",
+      "invalid_format",
+      "other",
+      null
+     ]
+    },
+    "unknown_reason": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "send_refused",
+      "unrecognised_status",
+      null
+     ]
+    },
+    "last_synced_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "send_requires": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "location",
+       "product_reference",
+       "offer_expiry",
+       "product_sections",
+       "product_cards"
+      ]
+     }
+    },
+    "send_limits": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateSendLimits"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ordering_in_channel": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/OrderingInChannel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "usable_in": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "campaigns",
+       "automations",
+       "inbox",
+       "api"
+      ]
+     }
+    },
+    "unusable_in": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "enum": [
+       "not_approved",
+       "send_requirement",
+       "title_unfillable",
+       "header_file_missing",
+       "link_button_placeholder",
+       "tracked_link_on_another_address",
+       "header_unfillable",
+       "parameter_format_unread",
+       "buttons_unfillable",
+       "flow_button_unread",
+       "authentication_unsendable",
+       "format_not_yet_sendable",
+       "details_unfinished",
+       "template_card_media_missing",
+       "event_detail_unfillable",
+       "api_values_needed",
+       "language_not_used"
+      ]
+     }
+    },
+    "campaign_header_refusal": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "header_file_missing",
+      "header_unfillable",
+      null
+     ]
+    },
+    "category_changed_from": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateCategory"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "changes": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePendingEditState"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "details_unfinished": {
+     "type": "boolean"
+    },
+    "link_slots": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "owned_by": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateStarterOwner"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "link_tracking": {
+     "$ref": "#/$defs/TemplateLinkTracking"
+    },
+    "brace_text": {
+     "type": "boolean"
+    },
+    "next_change_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "scheduled_for": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "content_item_version": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    }
+   }
+  },
+  "WebhookEndpoint": {
+   "type": "object",
+   "required": [
+    "id",
+    "url",
+    "description",
+    "state",
+    "status_reason",
+    "event_names",
+    "created_at",
+    "updated_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "state": {
+     "$ref": "#/$defs/WebhookEndpointState"
+    },
+    "status_reason": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "merchant_paused",
+      "credential_revoked",
+      "credential_expired",
+      "credential_held",
+      "consecutive_dead_letters",
+      "owner_removed",
+      "owner_demoted",
+      null
+     ]
+    },
+    "event_names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "WebhookEndpointCreateRequest": {
+   "type": "object",
+   "required": [
+    "url",
+    "event_names"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "type": "string",
+     "format": "uri",
+     "maxLength": 2048
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    },
+    "event_names": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 62,
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   }
+  },
+  "WebhookEndpointState": {
+   "type": "string",
+   "enum": [
+    "active",
+    "paused",
+    "disabled_failing"
+   ]
+  },
+  "WebhookPayloadMessageBouncedV1": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.bounced"
+    },
+    "version": {
+     "type": "integer",
+     "const": 1
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageBouncedV1"
+    }
+   }
+  },
+  "WebhookPayloadMessageDeliveredV2": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.delivered"
+    },
+    "version": {
+     "type": "integer",
+     "const": 2
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageDeliveredV2"
+    }
+   }
+  },
+  "WebhookPayloadMessageFailedV2": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.failed"
+    },
+    "version": {
+     "type": "integer",
+     "const": 2
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageFailedV2"
+    }
+   }
+  },
+  "WebhookPayloadMessageReceivedV2": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.received"
+    },
+    "version": {
+     "type": "integer",
+     "const": 2
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageReceivedV2"
+    }
+   }
+  },
+  "WebhookPayloadMessageReceivedV3": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.received"
+    },
+    "version": {
+     "type": "integer",
+     "const": 3
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageReceivedV3"
+    }
+   }
+  }
+ }
+}

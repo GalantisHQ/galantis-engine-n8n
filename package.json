@@ -1,0 +1,67 @@
+{
+	"name": "n8n-nodes-galantis",
+	"version": "1.0.0",
+	"description": "Send email and WhatsApp from n8n with Galantis Engine, and start a workflow when a message is delivered, bounces or is answered.",
+	"license": "MIT",
+	"homepage": "https://www.galantis.com/engine/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"galantis",
+		"email",
+		"transactional-email",
+		"whatsapp"
+	],
+	"author": {
+		"name": "Galantis",
+		"email": "support@galantis.com",
+		"url": "https://www.galantis.com/engine"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/GalantisHQ/n8n-nodes-galantis.git"
+	},
+	"bugs": {
+		"url": "https://github.com/GalantisHQ/n8n-nodes-galantis/issues",
+		"email": "support@galantis.com"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "n8n-node build && node --test \"tests/*.test.mjs\"",
+		"live": "n8n-node build && node tests/live.mjs",
+		"release": "node release/repository.mjs && n8n-node release",
+		"prepublishOnly": "node release/repository.mjs && n8n-node prerelease",
+		"format": "prettier --write nodes credentials tests"
+	},
+	"files": [
+		"dist",
+		"!dist/**/*.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/GalantisEngineApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/GalantisEngine/GalantisEngine.node.js",
+			"dist/nodes/GalantisEngineTrigger/GalantisEngineTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.4",
+		"ajv": "8.21.0",
+		"eslint": "9.32.0",
+		"n8n-workflow": "3.7.3",
+		"prettier": "3.6.2",
+		"release-it": "21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

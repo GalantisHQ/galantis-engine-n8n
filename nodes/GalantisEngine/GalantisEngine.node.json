@@ -1,0 +1,11 @@
+{
+	"node": "n8n-nodes-galantis.galantisEngine",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://www.galantis.com/engine/messaging/guides/api-keys" }],
+		"primaryDocumentation": [{ "url": "https://www.galantis.com/engine/n8n" }]
+	},
+	"alias": ["email", "mail", "whatsapp", "transactional", "message", "notification"]
+}

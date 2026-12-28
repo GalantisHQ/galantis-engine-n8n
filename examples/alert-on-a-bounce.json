@@ -1,0 +1,150 @@
+{
+  "name": "Alert on a bounce",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Before you publish\n1. Pick your Galantis Engine credential in the three nodes. The key needs full access.\n2. Put the address of your team in **Is it not the alert itself** and in **Tell the team**.\n3. Try it with a sandbox key: send an email to `bounced@test.galantisemail.com`. The alert then reaches nobody either: you find it under **Executions**.",
+        "width": 560,
+        "height": 200
+      },
+      "id": "0432089c-6b1b-5f1e-908d-6b3fb537be05",
+      "name": "Change this",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "events": [
+          "message.bounced",
+          "message.complained"
+        ],
+        "options": {}
+      },
+      "id": "9701296a-4b16-5721-aaf5-c72828fd9358",
+      "name": "An email did not arrive",
+      "type": "n8n-nodes-galantis.galantisEngineTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sentMessage",
+        "operation": "get",
+        "messageId": "={{ $json.data.message_id }}",
+        "simplify": true
+      },
+      "id": "3acdbeea-cc51-57c6-abc9-e8235437bfd8",
+      "name": "Read what happened",
+      "type": "n8n-nodes-galantis.galantisEngine",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d9ca77d1-3a11-533c-ac34-d91904f6ac0a",
+              "leftValue": "={{ $json.to }}",
+              "rightValue": "team@yourshop.com",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "84a290a0-1cab-58c7-9682-74bd629ad223",
+      "name": "Is it not the alert itself",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "email",
+        "operation": "send",
+        "to": "team@yourshop.com",
+        "subject": "=Not delivered: {{ $json.subject }}",
+        "category": "transactional",
+        "emailFormat": "text",
+        "text": "=To: {{ $json.to }}\nStatus: {{ $json.status }}\nWhy: {{ $json.reason_message ?? $json.steps.at(-1).event }}\nMessage: {{ $json.id }}",
+        "options": {
+          "from": "Your Shop <alerts@news.yourshop.com>",
+          "idempotencyKey": "=alert-{{ $json.id }}"
+        }
+      },
+      "id": "f6554133-3430-5871-89e6-6eb10e4d5153",
+      "name": "Tell the team",
+      "type": "n8n-nodes-galantis.galantisEngine",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "An email did not arrive": {
+      "main": [
+        [
+          {
+            "node": "Read what happened",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read what happened": {
+      "main": [
+        [
+          {
+            "node": "Is it not the alert itself",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it not the alert itself": {
+      "main": [
+        [
+          {
+            "node": "Tell the team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
