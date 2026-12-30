@@ -26,7 +26,7 @@
       },
       "id": "9701296a-4b16-5721-aaf5-c72828fd9358",
       "name": "An email did not arrive",
-      "type": "n8n-nodes-galantis.galantisEngineTrigger",
+      "type": "n8n-nodes-galantis-engine.galantisEngineTrigger",
       "typeVersion": 1,
       "position": [
         0,
@@ -42,7 +42,7 @@
       },
       "id": "3acdbeea-cc51-57c6-abc9-e8235437bfd8",
       "name": "Read what happened",
-      "type": "n8n-nodes-galantis.galantisEngine",
+      "type": "n8n-nodes-galantis-engine.galantisEngine",
       "typeVersion": 1,
       "position": [
         260,
@@ -98,7 +98,7 @@
       },
       "id": "f6554133-3430-5871-89e6-6eb10e4d5153",
       "name": "Tell the team",
-      "type": "n8n-nodes-galantis.galantisEngine",
+      "type": "n8n-nodes-galantis-engine.galantisEngine",
       "typeVersion": 1,
       "position": [
         780,

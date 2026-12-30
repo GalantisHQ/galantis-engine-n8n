@@ -1,7 +1,7 @@
 {
-	"name": "n8n-nodes-galantis",
-	"version": "1.0.0",
-	"description": "Send email and WhatsApp from n8n with Galantis Engine, and start a workflow when a message is delivered, bounces or is answered.",
+	"name": "n8n-nodes-galantis-engine",
+	"version": "1.0.1",
+	"description": "Send email and WhatsApp from n8n with Galantis Engine, and start a workflow when a message is delivered or bounces.",
 	"license": "MIT",
 	"homepage": "https://www.galantis.com/engine/n8n",
 	"keywords": [

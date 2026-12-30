@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-galantis.galantisEngine",
+	"node": "n8n-nodes-galantis-engine.galantisEngine",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication"],

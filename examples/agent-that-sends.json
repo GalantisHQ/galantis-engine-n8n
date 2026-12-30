@@ -70,7 +70,7 @@
       },
       "id": "c0186cd1-6dc3-5e40-bdd1-fdf7e9bd7ad4",
       "name": "Send an email",
-      "type": "n8n-nodes-galantis.galantisEngineTool",
+      "type": "n8n-nodes-galantis-engine.galantisEngineTool",
       "typeVersion": 1,
       "position": [
         340,
@@ -86,7 +86,7 @@
       },
       "id": "f2c4b153-d785-5935-a5ac-110a36d72199",
       "name": "Look up a message",
-      "type": "n8n-nodes-galantis.galantisEngineTool",
+      "type": "n8n-nodes-galantis-engine.galantisEngineTool",
       "typeVersion": 1,
       "position": [
         540,

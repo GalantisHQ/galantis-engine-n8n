@@ -56,7 +56,7 @@
       },
       "id": "71485b36-8f78-53a4-8f12-87064524c11a",
       "name": "Send the order email",
-      "type": "n8n-nodes-galantis.galantisEngine",
+      "type": "n8n-nodes-galantis-engine.galantisEngine",
       "typeVersion": 1,
       "position": [
         260,
@@ -72,7 +72,7 @@
       },
       "id": "b57a9a2b-b2cc-593c-8d72-2d0989a7d4b5",
       "name": "The buyer answers",
-      "type": "n8n-nodes-galantis.galantisEngineTrigger",
+      "type": "n8n-nodes-galantis-engine.galantisEngineTrigger",
       "typeVersion": 1,
       "position": [
         0,
@@ -169,7 +169,7 @@
       },
       "id": "2d0f2ef1-72fc-569a-9852-5feee50d45e7",
       "name": "Answer the buyer",
-      "type": "n8n-nodes-galantis.galantisEngine",
+      "type": "n8n-nodes-galantis-engine.galantisEngine",
       "typeVersion": 1,
       "position": [
         780,

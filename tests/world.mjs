@@ -125,7 +125,7 @@ export function n8n(node, { port, parameters = {}, items, ...more }) {
 	// n8n makes the tool of a node from its description, with `Tool` behind the name.
 	const name = `${node.description.name}${more.tool ? 'Tool' : ''}`;
 	const description = { ...node.description, name };
-	const type = `n8n-nodes-galantis.${name}`;
+	const type = `n8n-nodes-galantis-engine.${name}`;
 	const place = {
 		id: more.nodeId ?? 'node-1',
 		name: description.displayName,

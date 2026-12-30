@@ -14,7 +14,7 @@ import { NodeApiError, NodeOperationError, sleep } from 'n8n-workflow';
 export const API = 'https://api.engine.galantis.com/api/v1';
 export const CREDENTIAL = 'galantisEngineApi';
 /** What this package calls itself on each call. The version is that of package.json: a test holds them the same. */
-export const CLIENT = 'n8n/1.0.0';
+export const CLIENT = 'n8n/1.0.1';
 
 /** How often a call is made again when the API asks to wait, and the longest wait it follows. */
 const WAITS = 3;

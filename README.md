@@ -2,11 +2,11 @@
 
 # Galantis Engine for n8n
 
-[![npm version](https://img.shields.io/npm/v/n8n-nodes-galantis?label=npm&color=143cff)](https://www.npmjs.com/package/n8n-nodes-galantis) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE.md)
+[![npm version](https://img.shields.io/npm/v/n8n-nodes-galantis-engine?label=npm&color=143cff)](https://www.npmjs.com/package/n8n-nodes-galantis-engine) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE.md)
 
 [Guide for n8n](https://www.galantis.com/engine/n8n) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
-Send email and WhatsApp messages from your n8n workflows, and start a workflow when a message is delivered, bounces or is answered.
+Send email and WhatsApp messages from your n8n workflows, and start a workflow when a message is delivered, an email bounces, or a person answers on WhatsApp. Receiving email opens soon.
 
 This is the n8n community node of [Galantis Engine](https://www.galantis.com/engine), one API for email and WhatsApp. You send from your own domain or your own number, and see each step of a message.
 
@@ -16,7 +16,7 @@ This is the n8n community node of [Galantis Engine](https://www.galantis.com/eng
 
 ## Installation
 
-In n8n, open **Settings**, **Community nodes**, choose **Install** and fill in `n8n-nodes-galantis`. The [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) of n8n shows each step.
+In n8n, open **Settings**, **Community nodes**, choose **Install** and fill in `n8n-nodes-galantis-engine`. The [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) of n8n shows each step.
 
 **No Install button?** From version 3, n8n installs only packages that it has verified, unless you say otherwise. On a server of your own, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and start n8n again.
 
@@ -27,12 +27,12 @@ In n8n, open **Settings**, **Community nodes**, choose **Install** and fill in `
 | Resource | Operation | What it does |
 | --- | --- | --- |
 | Email | Send | Sends one email to one person, with files, labels and a time of your choice |
-| Email | Reply | Answers an email that came in, in the same conversation |
+| Email | Reply | Answers an email that came in, in the same conversation. Opens soon |
 | WhatsApp Message | Send Template | Writes first, with a template that Meta approved |
 | WhatsApp Message | Send Text | Answers in your own words, for 24 hours after the person wrote to you |
 | Sent Message | Get | Gives the status of a message, and each step with its time |
 | Sent Message | Get Many | Lists messages, to one person, by status, channel, category or date |
-| Received Message | Get | Reads an email or a WhatsApp message that came in |
+| Received Message | Get | Reads a WhatsApp message that came in. Email opens soon |
 | Received Message | Get Many | Lists what came in, from one person, by channel or date, or as the answer to one message. Each comes with its first 200 characters: Get gives the whole message |
 
 You can give the node to an AI Agent as a tool.
@@ -101,21 +101,18 @@ With **Answer Received**, the trigger reads what came in and gives it as `receiv
 ```json
 {
   "event": "message.received",
-  "data": { "channel": "email", "answers_message_id": "0199a1b2-3c4d-7e5f-8a9b-0c1d2e3f4a5b" },
+  "data": { "type": "text", "content": { "body": "Can you leave it with the neighbours?" } },
   "received": {
-    "id": "0199a1b2-3c4d-7e5f-8a9b-0c1d2e3f4a5c",
-    "channel": "email",
-    "from": "ada@example.com",
-    "to": "order-1001@k7m2q9x4.example.com",
-    "subject": "Re: Your order 1001 is packed",
-    "text": "Can you leave it with the neighbours?"
+    "channel": "whatsapp",
+    "from": "+12025550123",
+    "text": "Can you leave it with the neighbours?",
+    "contact_id": "0199a1b2-3c4d-7e5f-8a9b-0c1d2e3f4a5b",
+    "received_at": "2026-12-28T09:12:00Z"
   }
 }
 ```
 
-`text` holds the new words alone, where the old email under it was found. Out of office replies and other emails from programs start nothing, unless you turn on **Start on Automatic Emails**.
-
-Anybody can write any name in From. Before your workflow changes an order or a payment, look at the checks of the email: **Received Message: Get** gives them as `authentication` when **Simplify** is off.
+Receiving email opens soon. The answer to an email then comes in the same way.
 
 ### One endpoint for each trigger
 
@@ -139,6 +136,10 @@ Choose **Import JSON** in the menu of a workflow. In n8n 2, that is **Import**, 
 - Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/galantis-engine-n8n/issues)
 
 ## Version history
+
+### 1.0.1
+
+The package is now called `n8n-nodes-galantis-engine`. Nothing else changed.
 
 ### 1.0.0
 

@@ -1,9 +1,9 @@
-// node release/version.mjs 1.0.1: gives the package a new version, in each place that names it.
+// node release/version.mjs 1.0.2: gives the package a new version, in each place that names it.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const [next] = process.argv.slice(2);
 if (!/^\d+\.\d+\.\d+$/.test(next ?? '')) {
-	console.error('Give the new version, such as: node release/version.mjs 1.0.1');
+	console.error('Give the new version, such as: node release/version.mjs 1.0.2');
 	process.exit(1);
 }
 const place = (name) => new URL(`../${name}`, import.meta.url);
