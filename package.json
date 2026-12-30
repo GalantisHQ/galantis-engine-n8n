@@ -10,7 +10,9 @@
 		"galantis",
 		"email",
 		"transactional-email",
-		"whatsapp"
+		"whatsapp",
+		"email-api",
+		"galantis-engine"
 	],
 	"author": {
 		"name": "Galantis",
@@ -19,10 +21,10 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/GalantisHQ/n8n-nodes-galantis.git"
+		"url": "git+https://github.com/GalantisHQ/galantis-engine-n8n.git"
 	},
 	"bugs": {
-		"url": "https://github.com/GalantisHQ/n8n-nodes-galantis/issues",
+		"url": "https://github.com/GalantisHQ/galantis-engine-n8n/issues",
 		"email": "support@galantis.com"
 	},
 	"scripts": {

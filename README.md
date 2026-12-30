@@ -1,8 +1,14 @@
-# n8n-nodes-galantis
+[![Galantis Engine for n8n](https://raw.githubusercontent.com/GalantisHQ/galantis-engine-n8n/main/.github/cover.png)](https://www.galantis.com/engine/n8n)
 
-This is an n8n community node. It lets you use Galantis Engine in your n8n workflows.
+# Galantis Engine for n8n
 
-[Galantis Engine](https://www.galantis.com/engine) is one API for email and WhatsApp. You send from your own domain or your own number, see each step of a message, and start a workflow when somebody answers.
+[![npm version](https://img.shields.io/npm/v/n8n-nodes-galantis?label=npm&color=143cff)](https://www.npmjs.com/package/n8n-nodes-galantis) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE.md)
+
+[Guide for n8n](https://www.galantis.com/engine/n8n) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
+
+Send email and WhatsApp messages from your n8n workflows, and start a workflow when a message is delivered, bounces or is answered.
+
+This is the n8n community node of [Galantis Engine](https://www.galantis.com/engine), one API for email and WhatsApp. You send from your own domain or your own number, and see each step of a message.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
@@ -125,11 +131,12 @@ Choose **Import JSON** in the menu of a workflow. In n8n 2, that is **Import**, 
 
 ## Resources
 
-- [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
-- [Galantis Engine and n8n](https://www.galantis.com/engine/n8n)
-- [Webhooks and their events](https://www.galantis.com/engine/messaging/guides/webhooks)
-- [Who you can message](https://www.galantis.com/engine/messaging/guides/who-you-can-message)
-- Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/n8n-nodes-galantis/issues)
+- [Galantis Engine for n8n](https://www.galantis.com/engine/n8n): how it works, with examples
+- [Webhooks and their events](https://www.galantis.com/engine/messaging/guides/webhooks) and [who you can message](https://www.galantis.com/engine/messaging/guides/who-you-can-message)
+- [How to install a community node](https://docs.n8n.io/integrations/#community-nodes), in the documentation of n8n
+- [Documentation](https://www.galantis.com/engine/docs) and [every error with its fix](https://www.galantis.com/engine/messaging/errors)
+- For AI assistants and coding agents: [llms.txt](https://www.galantis.com/engine/llms.txt). Every page of the documentation is also there as Markdown: add `.md` to its address
+- Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/galantis-engine-n8n/issues)
 
 ## Version history
 
@@ -139,4 +146,4 @@ The first version: Galantis Engine and Galantis Engine Trigger.
 
 ## License
 
-[MIT](LICENSE.md)
+[MIT](LICENSE.md). Galantis is a trade name of DigiFist BV, Antwerp, Belgium. n8n is a trademark of its owner. This node is made by Galantis, not by n8n.

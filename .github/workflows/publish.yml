@@ -2,7 +2,7 @@
 # which commit and by which workflow it was built. n8n asks for that before it checks a package.
 #
 # No token is kept here. npm knows this workflow as the trusted publisher of the package:
-#   GitHub Actions, owner GalantisHQ, repository n8n-nodes-galantis, workflow publish.yml, no environment.
+#   GitHub Actions, owner GalantisHQ, repository galantis-engine-n8n, workflow publish.yml, no environment.
 # npm takes a trusted publisher only for a package that exists, so 1.0.0 was put there by hand, and
 # its tag starts nothing here.
 #
