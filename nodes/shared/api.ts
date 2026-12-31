@@ -14,7 +14,7 @@ import { NodeApiError, NodeOperationError, sleep } from 'n8n-workflow';
 export const API = 'https://api.engine.galantis.com/api/v1';
 export const CREDENTIAL = 'galantisEngineApi';
 /** What this package calls itself on each call. The version is that of package.json: a test holds them the same. */
-export const CLIENT = 'n8n/1.0.1';
+export const CLIENT = 'n8n/1.0.2';
 
 /** How often a call is made again when the API asks to wait, and the longest wait it follows. */
 const WAITS = 3;
@@ -94,7 +94,7 @@ async function send(context: Context, request: Call): Promise<IN8nHttpFullRespon
 		// n8n throws a NodeApiError here, and a second one made of it keeps the words of the first:
 		// "You can retry the request immediately", also where that sends a message twice.
 		const { httpCode } = error as { httpCode?: string | null };
-		throw new NodeOperationError(
+		const silence = new NodeOperationError(
 			context.getNode(),
 			`Galantis Engine did not answer${ofItem(request.itemIndex)}`,
 			{
@@ -105,7 +105,14 @@ async function send(context: Context, request: Call): Promise<IN8nHttpFullRespon
 				...(request.itemIndex === undefined ? {} : { itemIndex: request.itemIndex }),
 			},
 		);
+		throw Object.assign(silence, { noAnswer: true });
 	}
+}
+
+/** Whether the same call may end better later: no answer came, or the API was busy or away. */
+export function mayPass(error: unknown): boolean {
+	const { httpCode, noAnswer } = error as { httpCode?: string | null; noAnswer?: boolean };
+	return noAnswer === true || httpCode === '429' || Number(httpCode) >= 500;
 }
 
 /** One header, whatever the letters its name is written in. */

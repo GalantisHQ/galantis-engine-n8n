@@ -33,7 +33,7 @@
    "path": "/webhook-endpoints/{id}",
    "scope": "webhooks:manage",
    "headers": {
-    "Idempotency-Key": true
+    "Idempotency-Key": false
    },
    "needs": [],
    "query": {
@@ -816,6 +816,9 @@
       "sandbox"
      ]
     },
+    "workspace_name": {
+     "type": "string"
+    },
     "operations": {
      "type": "array",
      "uniqueItems": true,
@@ -1130,6 +1133,15 @@
     "bounce": {
      "type": "string"
     },
+    "server_code": {
+     "type": "string"
+    },
+    "server_status": {
+     "type": "string"
+    },
+    "fix": {
+     "type": "string"
+    },
     "bounced_at": {
      "type": "string"
     },
@@ -1141,6 +1153,10 @@
     },
     "recipient_role": {
      "type": "string"
+    },
+    "event_id": {
+     "type": "string",
+     "format": "uuid"
     }
    }
   },
@@ -1169,6 +1185,10 @@
     },
     "recipient_role": {
      "type": "string"
+    },
+    "event_id": {
+     "type": "string",
+     "format": "uuid"
     }
    }
   },
@@ -1184,14 +1204,33 @@
     "message_id": {
      "type": "string"
     },
+    "channel": {
+     "type": "string"
+    },
     "failure": {
      "type": "object"
+    },
+    "fix": {
+     "type": "string"
     },
     "failed_at": {
      "type": "string"
     },
     "attempts": {
      "type": "integer"
+    },
+    "tags": {
+     "type": "array"
+    },
+    "sent_with": {
+     "type": "string"
+    },
+    "recipient_role": {
+     "type": "string"
+    },
+    "event_id": {
+     "type": "string",
+     "format": "uuid"
     }
    }
   },
@@ -1241,6 +1280,10 @@
     },
     "errors": {
      "type": "array"
+    },
+    "event_id": {
+     "type": "string",
+     "format": "uuid"
     }
    }
   },
@@ -1263,6 +1306,10 @@
     },
     "answers_message_id": {
      "type": "string"
+    },
+    "event_id": {
+     "type": "string",
+     "format": "uuid"
     }
    }
   },
@@ -1515,7 +1562,7 @@
     "html": {
      "type": "string",
      "minLength": 1,
-     "maxLength": 92160
+     "maxLength": 262144
     },
     "from": {
      "type": "string",
@@ -1563,6 +1610,7 @@
      "additionalProperties": {
       "type": [
        "string",
+       "integer",
        "array"
       ],
       "maxLength": 1024,
@@ -1570,7 +1618,10 @@
       "items": {
        "type": "object",
        "additionalProperties": {
-        "type": "string",
+        "type": [
+         "string",
+         "integer"
+        ],
         "maxLength": 1024
        }
       }
@@ -1794,7 +1845,7 @@
     "html": {
      "type": "string",
      "minLength": 1,
-     "maxLength": 92160
+     "maxLength": 262144
     },
     "from": {
      "type": "string",
@@ -1940,6 +1991,7 @@
      "additionalProperties": {
       "type": [
        "string",
+       "integer",
        "array"
       ],
       "maxLength": 1024,
@@ -1947,7 +1999,10 @@
       "items": {
        "type": "object",
        "additionalProperties": {
-        "type": "string",
+        "type": [
+         "string",
+         "integer"
+        ],
         "maxLength": 1024
        }
       }
@@ -1955,6 +2010,11 @@
     },
     "fallback": {
      "$ref": "#/$defs/MessageSendFallback"
+    },
+    "valid_for": {
+     "type": "integer",
+     "minimum": 60,
+     "maximum": 43200
     },
     "scheduled_at": {
      "type": "string",
@@ -2036,6 +2096,9 @@
       true
      ]
     },
+    "long_html": {
+     "$ref": "#/$defs/MessageLongHtml"
+    },
     "idempotency": {
      "$ref": "#/$defs/MessageSendIdempotency"
     },
@@ -2093,6 +2156,9 @@
      "enum": [
       true
      ]
+    },
+    "long_html": {
+     "$ref": "#/$defs/MessageLongHtml"
     },
     "idempotency": {
      "$ref": "#/$defs/MessageSendIdempotency"
@@ -2784,7 +2850,8 @@
     "tags",
     "sent_with",
     "recipient_role",
-    "copies"
+    "copies",
+    "reported_as_spam_at"
    ],
    "additionalProperties": false,
    "properties": {
@@ -2943,6 +3010,13 @@
      "items": {
       "$ref": "#/$defs/SentMessageCopy"
      }
+    },
+    "reported_as_spam_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
     }
    }
   },
@@ -3025,6 +3099,24 @@
       {
        "type": "null"
       }
+     ]
+    },
+    "server_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "server_status": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "fix": {
+     "type": [
+      "string",
+      "null"
      ]
     }
    }
@@ -3778,6 +3870,28 @@
       "type": "string"
      }
     },
+    "fixed_header": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "name",
+      "value_set"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "value_set": {
+       "type": "boolean"
+      }
+     }
+    },
+    "include_received_mail": {
+     "type": "boolean"
+    },
     "created_at": {
      "type": "string",
      "format": "date-time"
@@ -3816,6 +3930,34 @@
      "items": {
       "type": "string"
      }
+    },
+    "fixed_header": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "name",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100,
+       "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000,
+       "pattern": "^[!-~]([ -~]*[!-~])?$"
+      }
+     }
+    },
+    "include_received_mail": {
+     "type": "boolean"
     },
     "environment": {
      "type": "string",
@@ -3991,6 +4133,72 @@
     },
     "data": {
      "$ref": "#/$defs/EventDataMessageReceivedV3"
+    },
+    "received_mail": {
+     "type": "object",
+     "required": [
+      "subject",
+      "text",
+      "text_cut"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "from": {
+       "type": "object",
+       "required": [
+        "address",
+        "name"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "address": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "name": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      },
+      "subject": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "text": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "text_cut": {
+       "type": "boolean"
+      }
+     }
+    }
+   }
+  },
+  "MessageLongHtml": {
+   "type": "object",
+   "required": [
+    "bytes",
+    "note"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "bytes": {
+     "type": "integer",
+     "minimum": 92161,
+     "maximum": 262144
+    },
+    "note": {
+     "type": "string"
     }
    }
   }

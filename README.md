@@ -59,7 +59,7 @@ Which key you need:
 
 ## Compatibility
 
-Built with `@n8n/node-cli` 1.7.4 against `n8n-workflow` 3.7.3, and tried in n8n 3.7.6 and 2.50.20. The package has no run-time dependencies.
+Built with `@n8n/node-cli` 1.7.4 against `n8n-workflow` 3.7.3, and tried in n8n 3.7.8 and 2.50.20. The package has no run-time dependencies.
 
 Galantis Engine calls the trigger from outside, so your n8n needs a public https address.
 
@@ -67,7 +67,7 @@ Galantis Engine calls the trigger from outside, so your n8n needs a public https
 
 ### Your first email
 
-Take a sandbox key and send to `delivered@test.galantisemail.com`. Nobody gets it. Then read the message with **Sent Message: Get** and the `id` from the answer: you see `queued`, `sent` and `delivered`.
+Take a sandbox key and send to `delivered@test.galantisemail.com`. Nobody gets it. Then read the message with **Sent Message: Get** and the `id` from the answer: you see each step with its time, from `accepted` to `delivered`.
 
 `bounced@test.galantisemail.com` bounces each time, so you can test your alert. All test names stand on [the page of the sandbox](https://www.galantis.com/engine/sandbox).
 
@@ -81,6 +81,8 @@ A WhatsApp message leaves from the default number of your project. Do you have m
 ### When a message is refused
 
 Galantis Engine can take the call and still refuse the message, for example because the address bounced before. The node then turns red, with the reason and what you can do. Do you want to handle it in the workflow? Set the option **When Refused** to **Go On**, and read `status` and `decision` in the next node.
+
+As a tool of an AI Agent, the node gives the agent the reason and what to do as `error` and `fix`. The agent can then tell the person why nothing was sent.
 
 When a field is wrong, the message names the field, and the sentence under it says what to do.
 
@@ -122,7 +124,7 @@ Each published workflow with a trigger holds one webhook endpoint in your projec
 
 Choose **Import JSON** in the menu of a workflow. In n8n 2, that is **Import**, **From file**. The files hold no keys, and a note in each says what to change.
 
-- [Order email, and the answer back in the flow](examples/order-email-and-its-answer.json)
+- [Order email, and the answer back in the flow](examples/order-email-and-its-answer.json). The order email goes out. The answer comes back when receiving email opens, soon
 - [Alert on a bounce](examples/alert-on-a-bounce.json)
 - [An AI agent that sends email](examples/agent-that-sends.json)
 
@@ -136,6 +138,10 @@ Choose **Import JSON** in the menu of a workflow. In n8n 2, that is **Import**, 
 - Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/galantis-engine-n8n/issues)
 
 ## Version history
+
+### 1.0.2
+
+GitHub builds and publishes this version, and npm shows from which commit. An AI Agent now hears why a message was refused and what to do about it. The help texts say what opens soon, and how large the HTML of a marketing email can be.
 
 ### 1.0.1
 

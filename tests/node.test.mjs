@@ -101,7 +101,7 @@ const refusedAnswer = () =>
 			gate: 'suppression',
 			reason: 'recipient_suppressed',
 			fix: 'This address bounced before. Ask the person for another one.',
-			docs_url: 'https://www.galantis.com/engine/messaging/refusals/recipient_suppressed',
+			docs_url: 'https://www.galantis.com/engine/messaging/errors/recipient_suppressed',
 			plan_url: null,
 			country: null,
 		},
@@ -201,6 +201,35 @@ test('an agent sends two emails in one run, and the same one once', async (t) =>
 	await send('One.');
 	assert.notEqual(calls[0].key, calls[1].key);
 	assert.equal(calls[0].key, calls[2].key);
+});
+
+test('tells an agent why a message was refused and what to do, and lets n8n try again where that helps', async (t) => {
+	const { port } = await api(t, {
+		sendMessage: (_, turn) =>
+			[
+				refusedAnswer(),
+				refusal(422, 'validation_failed', 'The given data was invalid.', 'Write an address.', [
+					{ pointer: '/to', rule: 'recipient_invalid', message: 'This is no address.' },
+				]),
+				refusedAnswer(),
+				refusal(503, 'service_unavailable', 'Not now.', 'Try again.'),
+			][turn - 1],
+	});
+	const tool = { port, tool: true, parameters: mail };
+	const [refused] = await run(n8n(node, tool));
+	assert.match(refused.error, /^Galantis Engine refused the message: recipient_suppressed/);
+	assert.match(refused.fix, /^This address bounced before\. Ask the person for another one\./);
+	const [wrong] = await run(n8n(node, tool));
+	assert.match(wrong.error, /^'To': This is no address/);
+	assert.match(wrong.fix, /^Write an address\./);
+
+	// Another try gives the same answer to a refusal, and may give a better one to the other two.
+	const [again] = await run(n8n(node, { ...tool, retry: true }));
+	assert.match(again.error, /recipient_suppressed/);
+	await assert.rejects(run(n8n(node, { ...tool, retry: true })), /Not now/);
+	await assert.rejects(run(n8n(node, { ...tool, port: 1, retry: true })), /did not answer/);
+	const [silent] = await run(n8n(node, { ...tool, port: 1 }));
+	assert.match(silent.fix, /^The message may have gone out/);
 });
 
 const answering = {

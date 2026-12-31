@@ -59,7 +59,7 @@ export class GalantisEngineTrigger implements INodeType {
 					{
 						name: 'Answer Received',
 						value: 'message.received',
-						description: 'Somebody wrote to you, by email or on WhatsApp',
+						description: 'Somebody wrote to you on WhatsApp. Receiving email opens soon.',
 					},
 					{
 						name: 'Bounced',

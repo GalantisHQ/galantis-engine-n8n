@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Before you publish\n1. Pick your Galantis Engine credential in the three nodes of Galantis Engine. The key needs full access.\n2. In **Send the order email**, change the sender, and put your own receiving host behind the @ of Reply To.\n3. Publish the workflow, and send an order to the Production URL of **An order comes in**: JSON with `email`, `number` and `first_name`.",
+        "content": "## Before you publish\n1. Pick your Galantis Engine credential in the three nodes of Galantis Engine. The key needs full access.\n2. In **Send the order email**, change the sender and Reply To. Receiving email opens soon: until then, put the address of your own mailbox in Reply To.\n3. Publish the workflow, and send an order to the Production URL of **An order comes in**: JSON with `email`, `number` and `first_name`.\n\nThe line below starts when a buyer answers. For email that opens soon.",
         "width": 560,
         "height": 200
       },

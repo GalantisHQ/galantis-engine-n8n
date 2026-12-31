@@ -10,8 +10,9 @@ import type {
 	JsonObject,
 } from 'n8n-workflow';
 import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
-import { answerOf, call, callForResponse } from '../shared/api';
+import { answerOf, call, callForResponse, mayPass } from '../shared/api';
 import type { Call } from '../shared/api';
+import { isTool } from '../shared/keys';
 import { run } from './actions';
 import { email, output, receivedMessage, sentMessage, whatsApp } from './descriptions';
 
@@ -53,7 +54,8 @@ export class GalantisEngine implements INodeType {
 					{
 						name: 'Reply',
 						value: 'reply',
-						description: 'Answer an email that came in, in the same conversation',
+						description:
+							'Answer an email that came in, in the same conversation. Receiving email opens soon.',
 						action: 'Reply to received email',
 					},
 					{
@@ -75,7 +77,7 @@ export class GalantisEngine implements INodeType {
 					{
 						name: 'Get',
 						value: 'get',
-						description: 'Read an email or a WhatsApp message that came in',
+						description: 'Read a WhatsApp message that came in. Receiving email opens soon.',
 						action: 'Get received message',
 					},
 					{
@@ -188,7 +190,7 @@ export class GalantisEngine implements INodeType {
 				const answers = await run(this, item);
 				results.push(...answers.map((json) => ({ json, pairedItem: { item } })));
 			} catch (error) {
-				if (!this.continueOnFail()) {
+				if (!this.continueOnFail() && !toldToAgent(this, error)) {
 					if (error instanceof NodeApiError)
 						throw new NodeApiError(this.getNode(), error as unknown as JsonObject);
 					throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: item });
@@ -202,6 +204,15 @@ export class GalantisEngine implements INodeType {
 		}
 		return [results];
 	}
+}
+
+/**
+ * Whether an AI agent reads what went wrong as the answer of its tool. Of a tool that throws, n8n
+ * gives the agent the message without the way out, or nothing at all. Where another try may end
+ * better and `Retry On Fail` is on, the node does throw: n8n then tries again by itself.
+ */
+function toldToAgent(context: IExecuteFunctions, error: unknown): boolean {
+	return isTool(context) && !(context.getNode().retryOnFail === true && mayPass(error));
 }
 
 /** The WhatsApp numbers a message can leave from, as the person sees them. */

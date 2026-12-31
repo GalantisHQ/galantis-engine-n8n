@@ -133,6 +133,7 @@ export function n8n(node, { port, parameters = {}, items, ...more }) {
 		typeVersion: 1,
 		position: [0, 0],
 		parameters: {},
+		...(more.retry ? { retryOnFail: true } : {}),
 	};
 	const all = items ?? [{ json: {} }];
 	const filled = all.map((item) =>
@@ -290,6 +291,7 @@ export const sentMessage = (more = {}) => ({
 	sent_with: null,
 	recipient_role: 'to',
 	copies: [],
+	reported_as_spam_at: null,
 	...more,
 });
 

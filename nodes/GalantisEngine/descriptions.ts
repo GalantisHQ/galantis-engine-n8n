@@ -135,7 +135,7 @@ const emailBody = (operation: string): INodeProperties[] => [
 			show: { resource: ['email'], operation: [operation], emailFormat: ['html', 'both'] },
 		},
 		default: '',
-		description: 'The email as HTML, at most 256 KB',
+		description: 'The email as HTML, at most 256 KB, or 75 KB for a marketing email',
 	},
 ];
 
@@ -216,9 +216,8 @@ export const email: INodeProperties[] = [
 				name: 'replyTo',
 				type: 'string',
 				default: '',
-				placeholder: 'e.g. order-1001@k7m2q9x4.example.com',
-				description:
-					'Where an answer goes. Take an address on your receiving host to start a workflow with the answer.',
+				placeholder: 'e.g. help@yourshop.com',
+				description: 'Where an answer goes, for example to the mailbox of your team',
 			},
 			sendAt,
 			whenRefused,
@@ -544,7 +543,7 @@ export const receivedMessage: INodeProperties[] = [
 		required: true,
 		displayOptions: show('receivedMessage', 'get'),
 		default: '',
-		description: 'The ID of the email in the event, or one that Get Many gives',
+		description: 'The ID that Get Many gives',
 	},
 	...returnAll('receivedMessage'),
 	{
